@@ -1,0 +1,35 @@
+/* Keep both scenes, original artwork, touch targets and layout. */
+button,input,textarea,select{font-family:inherit}
+button:active:not(:disabled){filter:brightness(.95)}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+.sheet{border-radius:26px 28px 0 0}
+.sheet .detail-actions,.sheet .pending-actions{flex-wrap:wrap}
+.sheet .record-info small,.sheet .search-help,.sheet .demo-bar{color:#50634b}
+.sheet .main-btn,.tree-action,.story-actions button,.quiet-btn{min-height:42px}
+.demo-bar [data-sync]{font-weight:600}
+.sync-panel,.interpret{margin:10px 0 18px;padding:14px;border:1px dashed #96a572;background:#eff0d4;border-radius:15px 19px 14px 17px}
+.sync-panel p,.interpret p{white-space:pre-line;line-height:1.65;font-size:14px;color:#526344}
+.interpret button,.sync-alert button{font:inherit;color:#385837;background:#f9f6de;border:1px solid #a9bb8b;padding:8px 12px;border-radius:12px}
+.sync-alert{width:min(420px,90vw);background:#f8f4dc;color:#304637;border:1px solid #a7b180;border-radius:20px;padding:22px}
+.sync-alert button{margin:5px}
+.sync-alert::backdrop{background:#183820a8}
+/* Crop the whole picture as one unit so the right hop fits on narrow phones. */
+@media(max-aspect-ratio:1/2){
+ .home .art{left:clamp(42%,calc(100% - 23.8dvh - 8px),50%)}
+}
+.speech{box-shadow:0 5px 20px #233f2a26}
+.speech p{white-space:pre-line}
+@media(max-width:480px){
+ .sheet{padding-inline:18px}
+ .sheet .leaf-fields{gap:9px}
+ .sheet .draft-actions .quiet-btn{padding-inline:9px}
+ .sheet .detail-main{font-size:18px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .speech:not([hidden]){animation:appear .22s ease-out}
+ .sheet[open]{animation:rise .22s ease-out}
+ .add-button:active{transform:translateY(2px)}
+ @keyframes appear{from{opacity:.15;transform:translateY(6px)}}
+ @keyframes rise{from{opacity:.6;transform:translateY(16px)}}
+}

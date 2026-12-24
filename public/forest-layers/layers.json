@@ -1,0 +1,280 @@
+{
+  "canvas": [
+    495,
+    712
+  ],
+  "layers": [
+    {
+      "id": "left-rear",
+      "name": "左侧深绿色叶",
+      "src": "forest-layers/left-rear.png",
+      "x": 0,
+      "y": 120,
+      "width": 78,
+      "height": 300,
+      "pivot": [
+        0,
+        410
+      ],
+      "sway": 0.32,
+      "seconds": 10.4
+    },
+    {
+      "id": "high-center",
+      "name": "顶部中央深绿叶",
+      "src": "forest-layers/high-center.png",
+      "x": 150,
+      "y": 22,
+      "width": 198,
+      "height": 161,
+      "pivot": [
+        254,
+        154
+      ],
+      "sway": 0.4,
+      "seconds": 12.2
+    },
+    {
+      "id": "upper-right-rear",
+      "name": "右上角后景叶",
+      "src": "forest-layers/upper-right-rear.png",
+      "x": 404,
+      "y": 0,
+      "width": 91,
+      "height": 84,
+      "pivot": [
+        495,
+        0
+      ],
+      "sway": 0.27,
+      "seconds": 12.6
+    },
+    {
+      "id": "upper-right-narrow",
+      "name": "右上细分叶",
+      "src": "forest-layers/upper-right-narrow.png",
+      "x": 320,
+      "y": 61,
+      "width": 75,
+      "height": 151,
+      "pivot": [
+        329,
+        211
+      ],
+      "sway": 0.47,
+      "seconds": 9.8
+    },
+    {
+      "id": "right-rear",
+      "name": "右侧后景深绿叶",
+      "src": "forest-layers/right-rear.png",
+      "x": 392,
+      "y": 169,
+      "width": 103,
+      "height": 109,
+      "pivot": [
+        419,
+        274
+      ],
+      "sway": 0.38,
+      "seconds": 12.1
+    },
+    {
+      "id": "upper-left-yellow",
+      "name": "左上浅黄色叶",
+      "src": "forest-layers/upper-left-yellow.png",
+      "x": 59,
+      "y": 0,
+      "width": 144,
+      "height": 174,
+      "pivot": [
+        60,
+        0
+      ],
+      "sway": 0.52,
+      "seconds": 10.5
+    },
+    {
+      "id": "top-left-horizontal",
+      "name": "左上横向叶",
+      "src": "forest-layers/top-left-horizontal.png",
+      "x": 0,
+      "y": 42,
+      "width": 162,
+      "height": 88,
+      "pivot": [
+        0,
+        83
+      ],
+      "sway": 0.64,
+      "seconds": 9.1
+    },
+    {
+      "id": "top-right-yellow",
+      "name": "右上长浅黄色叶",
+      "src": "forest-layers/top-right-yellow.png",
+      "x": 324,
+      "y": 0,
+      "width": 171,
+      "height": 284,
+      "pivot": [
+        325,
+        0
+      ],
+      "sway": 0.47,
+      "seconds": 11.7
+    },
+    {
+      "id": "center-rear",
+      "name": "中央后景弯曲叶",
+      "src": "forest-layers/center-rear.png",
+      "x": 211,
+      "y": 248,
+      "width": 109,
+      "height": 120,
+      "pivot": [
+        285,
+        364
+      ],
+      "sway": 0.34,
+      "seconds": 13.2
+    },
+    {
+      "id": "middle-right-rear",
+      "name": "右中景深绿叶",
+      "src": "forest-layers/middle-right-rear.png",
+      "x": 328,
+      "y": 281,
+      "width": 108,
+      "height": 80,
+      "pivot": [
+        401,
+        357
+      ],
+      "sway": 0.44,
+      "seconds": 11.3
+    },
+    {
+      "id": "middle-bottom",
+      "name": "中央大深绿色叶",
+      "src": "forest-layers/middle-bottom.png",
+      "x": 157,
+      "y": 368,
+      "width": 221,
+      "height": 344,
+      "pivot": [
+        200,
+        712
+      ],
+      "sway": 0.32,
+      "seconds": 13.8
+    },
+    {
+      "id": "bottom-left",
+      "name": "左下浅绿色长叶",
+      "src": "forest-layers/bottom-left.png",
+      "x": 0,
+      "y": 456,
+      "width": 200,
+      "height": 256,
+      "pivot": [
+        25,
+        712
+      ],
+      "sway": 0.43,
+      "seconds": 12.4
+    },
+    {
+      "id": "bottom-right",
+      "name": "右下浅绿色叶",
+      "src": "forest-layers/bottom-right.png",
+      "x": 249,
+      "y": 505,
+      "width": 198,
+      "height": 207,
+      "pivot": [
+        321,
+        712
+      ],
+      "sway": 0.53,
+      "seconds": 12.7
+    },
+    {
+      "id": "mid-right-arch",
+      "name": "右中横弧叶",
+      "src": "forest-layers/mid-right-arch.png",
+      "x": 256,
+      "y": 207,
+      "width": 239,
+      "height": 172,
+      "pivot": [
+        495,
+        374
+      ],
+      "sway": 0.55,
+      "seconds": 9.9
+    },
+    {
+      "id": "right-yellow",
+      "name": "右侧前景长叶",
+      "src": "forest-layers/right-yellow.png",
+      "x": 301,
+      "y": 307,
+      "width": 194,
+      "height": 405,
+      "pivot": [
+        481,
+        712
+      ],
+      "sway": 0.55,
+      "seconds": 10.9
+    },
+    {
+      "id": "perch",
+      "name": "DODO 脚下的前景叶",
+      "src": "forest-layers/perch.png",
+      "x": 171.2,
+      "y": 334.27,
+      "width": 323,
+      "height": 258,
+      "pivot": [
+        495,
+        560
+      ],
+      "sway": 0.66,
+      "seconds": 9.4,
+      "provided": true
+    },
+    {
+      "id": "left-main",
+      "name": "左侧大叶",
+      "src": "forest-layers/left-main.png",
+      "x": -6,
+      "y": 151,
+      "width": 305,
+      "height": 437,
+      "pivot": [
+        0,
+        580
+      ],
+      "sway": 0.48,
+      "seconds": 10.6,
+      "provided": true
+    },
+    {
+      "id": "left-yellow",
+      "name": "左下前景浅黄叶",
+      "src": "forest-layers/left-yellow.png",
+      "x": 0,
+      "y": 357,
+      "width": 212,
+      "height": 355,
+      "pivot": [
+        6,
+        712
+      ],
+      "sway": 0.65,
+      "seconds": 11.8
+    }
+  ]
+}

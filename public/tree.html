@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-account="" data-ai="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>花园 · 自律 APP</title>
+<meta name="description" content="DODO 的手绘花园">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="garden-story.css">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DODO">
+<link rel="stylesheet" href="beta.css">
+</head>
+<body>
+<main class="app">
+  <header class="garden-header"><a href="index.html" class="garden-home">返回</a><div class="garden-heading"><span>花园</span><button id="treeName" type="button">潜力树</button><small id="treeAge"></small></div><span id="treePage" class="garden-page"></span></header>
+  <section class="viewport" id="viewport" aria-label="花园交互场景">
+    <div id="scene" class="scene">
+      <img src="experience-tree.webp" width="573" height="1005" alt="原始经验树手绘稿" draggable="false">
+      <div id="trunkGrowth" class="trunk-growth" aria-hidden="true"><img src="experience-tree.webp" alt="" draggable="false"></div>
+      <div id="fruitPatches" class="fruit-patches" aria-hidden="true"></div>
+      <canvas id="branchCanvas" width="573" height="1005" aria-hidden="true"></canvas>
+      <div id="hotspots" class="hotspots" aria-label="花园上的交互入口"></div>
+      <div id="livingObjects" class="living-objects" aria-label="日程果实和记录树叶"></div>
+    </div>
+  </section>
+  <div class="garden-pager"><button type="button" id="prevTree" hidden aria-label="上一棵树">‹</button><button type="button" id="nextTree" hidden aria-label="下一棵树或开启新的树">›</button></div>
+  <div class="tree-tools">
+    <button id="newLeaf" class="grow-button" type="button"><span class="grow-icon" aria-hidden="true"></span><span>长叶子了</span></button>
+    <button id="lifePoints" class="life-points" type="button" aria-label="查看生命点">生命点 <strong id="pointCount">3</strong> <small>演示</small></button>
+    <button id="allRecords" class="records-button" type="button">我的记录</button>
+  </div>
+  <div id="treeToast" class="tree-toast" role="status" hidden></div>
+  <nav class="controls" aria-label="场景操作">
+    <span class="guide">点击图案 · 拖动查看</span>
+    <button type="button" id="zoomOut" aria-label="缩小">−</button>
+    <output id="zoom" aria-live="polite">100%</output>
+    <button type="button" id="zoomIn" aria-label="放大">＋</button>
+    <button type="button" id="reset">复位</button>
+  </nav>
+</main>
+<dialog id="details" aria-labelledby="dialogTitle">
+  <div class="dialog-header">
+    <div id="typeLabel" class="eyebrow"></div>
+    <button id="close" class="close" type="button" aria-label="关闭详情">×</button>
+  </div>
+  <h1 id="dialogTitle"></h1>
+  <p class="notice" id="notice">演示数据 · 非真实记录</p>
+  <div id="dialogBody"></div>
+  <button class="primary" id="returnTree" type="button">返回花园</button>
+</dialog>
+<script src="sync.js"></script>
+<script src="agent.js"></script>
+<script src="garden.js"></script>
+<script src="garden-story.js"></script>
+<script src="records.js"></script>
+<script src="backup.js"></script>
+<script src="assistant.js"></script>
+<script src="time-editor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
