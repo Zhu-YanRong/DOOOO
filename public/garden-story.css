@@ -21,4 +21,19 @@
 .story-bird.celebrating .story-wing.rear{animation-delay:-60ms}
 @keyframes story-flap{0%,100%{opacity:0;transform:rotate(0)}42%{opacity:1;transform:rotate(-105deg) scale(1.13,1.06)}68%{opacity:.9;transform:rotate(-52deg)}}
 @keyframes garden-celebrate{0%{transform:translate(-100px,28px) rotate(-12deg) scale(.7)}32%{transform:translate(-38px,-12px) rotate(-15deg) scale(1)}60%{transform:translate(75px,-12px) rotate(10deg) scale(1.06)}82%{transform:translate(21px,-6px) rotate(-6deg)}100%{transform:translate(0,0) rotate(0)}}
-@media(prefers-reduced-motion:reduce){.story-bird.celebrating .story-wing{animation:none}}
+.story-eyelid{position:absolute;left:15.4%;top:10.3%;width:6.6%;height:8.8%;border-radius:50%;background:#918079;opacity:0;pointer-events:none}
+.story-eyelid:after{content:"";position:absolute;left:15%;top:30%;width:70%;height:30%;border-bottom:1.5px solid #51483e;border-radius:50%}
+.garden-story[open] .story-eyelid{animation:story-idle-blink 5.1s linear infinite}
+.story-bird.pose-toe{animation:story-toe-hop 880ms ease-in-out}
+.story-bird.pose-blink{animation:story-curious 650ms ease-in-out}
+.story-bird.pose-flap{animation:story-flap-hop 720ms ease-in-out}
+.story-bird.pose-flap .story-wing{animation:story-flap 215ms ease-in-out 90ms 2}
+.story-bird.pose-flap .story-wing.rear{animation-delay:45ms}
+.story-bird.pose-blink .story-eyelid{animation:story-quick-blink 190ms linear 120ms 2}
+.story-bird.pose-toe .story-eyelid{animation:story-quick-blink 190ms linear 320ms 1}
+@keyframes story-toe-hop{0%,100%{transform:translateY(0) scale(1)}9%,48%{transform:translateY(0) scale(1.025,.97)}23%,62%{transform:translateY(-8px) scale(.99,1.02)}38%,78%{transform:translateY(0) scale(1.01,.98)}}
+@keyframes story-curious{0%,100%{transform:rotate(0)}40%{transform:rotate(-4deg)}70%{transform:rotate(2deg)}}
+@keyframes story-flap-hop{0%,100%{transform:translateY(0)}15%{transform:translateY(0) scale(1.02,.97)}36%,67%{transform:translateY(-10px)}85%{transform:translateY(-3px)}}
+@keyframes story-quick-blink{0%,100%{opacity:0}38%,62%{opacity:1}}
+@keyframes story-idle-blink{0%,45%,48%,100%{opacity:0}46%,47%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.story-bird.celebrating,.story-bird.pose-toe,.story-bird.pose-blink,.story-bird.pose-flap,.story-bird.celebrating .story-wing,.story-bird.pose-flap .story-wing,.garden-story[open] .story-eyelid{animation:none!important}}

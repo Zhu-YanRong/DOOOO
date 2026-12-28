@@ -3,22 +3,31 @@
 'use strict';
 function mount(){
  const dialog=document.createElement('dialog');dialog.className='garden-story';dialog.id='gardenStory';dialog.setAttribute('aria-label','DODO 对话');
- dialog.innerHTML='<div class="story-bird-stage"><span class="story-bird"><span class="story-wing rear" aria-hidden="true"><img src="dodo.webp" alt="" draggable="false"></span><span class="story-body"><img src="dodo.webp" alt="DODO" draggable="false"></span><span class="story-wing front" aria-hidden="true"><img src="dodo.webp" alt="" draggable="false"></span></span></div><div class="story-name">DODO</div><p class="story-copy" aria-live="polite"></p><div class="story-extra"></div><div class="story-actions"></div>';
+ dialog.innerHTML='<div class="story-bird-stage"><span class="story-bird"><span class="story-wing rear" aria-hidden="true"><img src="dodo.webp" alt="" draggable="false"></span><span class="story-body"><img src="dodo.webp" alt="DODO" draggable="false"><span class="story-eyelid" aria-hidden="true"></span></span><span class="story-wing front" aria-hidden="true"><img src="dodo.webp" alt="" draggable="false"></span></span></div><div class="story-name">DODO</div><p class="story-copy" aria-live="polite"></p><div class="story-extra"></div><div class="story-actions"></div>';
  document.body.append(dialog);
  const q=s=>dialog.querySelector(s);const copy=q('.story-copy'),extra=q('.story-extra'),actions=q('.story-actions'),bird=q('.story-bird');
- let cancel=null;
+ let cancel=null,turn=0;
+ const poses=['pose-toe','pose-blink','pose-flap','pose-toe','pose-blink','pose-flap'];
+ const motionClasses=['celebrating',...poses];
+ bird.addEventListener('animationend',e=>{if(e.target===bird)bird.classList.remove(...motionClasses)});
  dialog.addEventListener('cancel',e=>{e.preventDefault();if(cancel)cancel()});
- function close(){if(dialog.open)dialog.close();document.body.classList.remove('garden-story-active')}
+ function close(){if(dialog.open)dialog.close();document.body.classList.remove('garden-story-active');bird.classList.remove(...motionClasses);turn=0}
  dialog.addEventListener('close',()=>document.body.classList.remove('garden-story-active'));
  function show(message,choices=[],opts={}){
   cancel=opts.onCancel||null;
   copy.textContent=message;extra.replaceChildren();actions.replaceChildren();
   if(opts.extra)extra.append(opts.extra);
   for(const c of choices){const b=document.createElement('button');b.type='button';b.textContent=c.label;if(c.secondary)b.className='secondary';b.onclick=c.action;actions.append(b)}
-  if(!dialog.open){document.body.classList.add('garden-story-active');dialog.showModal();if(opts.celebrate){bird.classList.remove('celebrating');void bird.offsetWidth;bird.classList.add('celebrating')}}
+  const opening=!dialog.open;
+  if(opening){document.body.classList.add('garden-story-active');dialog.showModal()}
+  bird.classList.remove(...motionClasses);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   void bird.offsetWidth;
+   bird.classList.add(opening&&opts.celebrate?'celebrating':opts.pose||poses[turn++%poses.length]);
+  }
  }
  function series(messages,finish,opts={}){
-  let i=0;const next=()=>{if(i>=messages.length)return finish();show(messages[i++],[{label:'继续',action:next}],{celebrate:opts.celebrate&&i===1,onCancel:opts.onCancel})};next();
+  let i=0;const next=()=>{if(i>=messages.length)return finish();const index=i++;show(messages[index],[{label:'继续',action:next}],{celebrate:opts.celebrate&&index===0,pose:opts.celebrate?['pose-flap','pose-toe','pose-blink','pose-flap','pose-toe','pose-blink','pose-flap','pose-toe'][index%8]:poses[index%poses.length],onCancel:opts.onCancel})};next();
  }
  function goalInput(onSave,onSkip,initial=''){
   const form=document.createElement('div');form.className='story-form';const input=document.createElement('textarea');input.maxLength=50;input.rows=3;input.placeholder='例如：成为伟大画手';input.setAttribute('aria-label','我最想实现的目标，50 字以内');input.value=initial;

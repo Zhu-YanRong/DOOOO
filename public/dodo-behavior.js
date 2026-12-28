@@ -2,7 +2,7 @@
 (function(root){
  'use strict';
  const steps=Object.freeze(['urgent-first','important','urgent-second','urgent-first','encourage','warning']);
- const timing=Object.freeze({idleHop:520,tapHop:460,warning:2000,flight:760,prompt:3000,peekInterval:5000,peekBlink:1000,peekRetreat:2000,tail:2000});
+ const timing=Object.freeze({idleHop:1050,tapHop:800,warning:2000,flight:760,prompt:3000,peekInterval:5000,peekBlink:1000,peekRetreat:2000,tail:2000});
  // DDL takes precedence; completed records and drafts never participate.
  // Dated tasks without an explicit DDL are a fallback when fewer DDLs exist.
  function rankUrgency(tasks){

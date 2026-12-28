@@ -1,5 +1,5 @@
 // Never cache account HTML, redirects or API responses.
-const version='dodo-beta-static-1';
+const version='dodo-beta-static-pencil-2';
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{

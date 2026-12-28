@@ -1,0 +1,88 @@
+:root{--paper:#fffcf4;--ink:#354660;--moss:#67865d;--sage:#a6be89;--apricot:#f4c56f;--red:#d34e34;--line:#35466032;--edge:var(--line);--muted:#626f7e;--deep:var(--ink);--hand:"方正字迹-夏日手写体 简","FZZJ-XRSXTJW","方正经黑手写简体","幼圆","Yuanti SC","Hannotate SC",sans-serif;--plain:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-family:var(--plain)}
+body,.app,.scene,.garden-header,.home{background:var(--paper);color:var(--ink);box-shadow:none}
+.scene>img{mix-blend-mode:multiply}
+#botany{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hide-leaf-mask{visibility:hidden}
+.home .today,.home .add-area>span{background:none;color:var(--ink);border:0;box-shadow:none}
+.today strong,.home .add-area>span,.sheet-title h1,#details h2{font:24px/1.3 var(--hand)}
+.today span,.garden-heading small,.garden-page,.guide,.life-points small{font:13px var(--plain);color:var(--muted)}
+.home .today{padding:0 4px;gap:3px}
+.app :is(.garden-home,.tree-tools button,.controls button,.garden-pager button),.home :is(.small-control,#add){
+ background:transparent center/100% 100% no-repeat;border:0;box-shadow:none;color:var(--ink);font:18px/1.3 var(--hand);padding-inline:15px}
+.app #treeName{font:26px/1.16 var(--hand);background:none;color:var(--ink);border:0;padding:0 6px}
+.garden-heading>span{display:none}
+.garden-header{padding:13px 14px 8px}
+.app .controls button,.app .garden-pager button{font:15px var(--plain);padding-inline:10px;min-width:36px;height:36px}
+.app .garden-pager button{font-size:25px}
+.app #newLeaf{padding:9px 12px;font-size:17px!important}
+.app .grow-icon{width:48px;height:48px;border:0;box-shadow:none;transform:rotate(-5deg);background:repeating-linear-gradient(116deg,var(--ink) 0 3px,#ffffff38 3px 3.4px,var(--ink) 3.5px 6px,transparent 6px 6.7px,var(--ink) 6.8px 9px);border-radius:53% 46% 51% 48%}
+.grow-icon:before{content:none}
+.app .grow-icon:after{content:"";position:absolute;inset:6px;width:auto;height:auto;background:url(tree-assets/leaf-9.png) center/contain no-repeat;filter:brightness(0) invert(1);transform:rotate(7deg)}
+.app .tree-tools button:not(#newLeaf){font-size:17px!important}
+.home #add{width:86px;height:82px}
+.home .plus:before,.home .plus:after{background:var(--ink)}
+.home .add-area{gap:0;bottom:max(6%,env(safe-area-inset-bottom))}
+.home .add-area>span{font-size:21px}
+.home .speech,.home .hide-prompt,dialog.sheet,dialog#details,dialog.root-panel,.first-step,.garden-story{background:var(--paper);border-color:var(--line);color:var(--ink);box-shadow:0 10px 40px #35466014}
+dialog::backdrop{background:#27364842}
+dialog :is(input,textarea,select,.editable-leaf),#details .editable-leaf{background:#fffef9;color:var(--ink);border:1px solid #35466069;border-radius:12px;font:16px/1.5 var(--plain)}
+:is(button,a,textarea,input,select):focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+dialog :is(h1,h2,h3,strong,p,li,.record-text,.item,.row,.task){overflow-wrap:anywhere;white-space:normal;color:var(--ink)}
+dialog :is(.row,.record-item,.task,.item,.tree-action,.quiet-btn,.tabs button,.secondary,.tree-time,.main-btn){background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
+dialog :is(.tree-action,.quiet-btn,.tree-time,.main-btn){border:1px solid #35466060;border-radius:12px 15px 11px 14px}
+dialog :is(button[type=submit],.main-btn:not(.secondary)),#details button[type=submit]{background:var(--apricot);color:var(--ink);border-color:#35466044}
+dialog :is([aria-selected=true],.tabs button.active,.tabs button[aria-pressed=true]){color:var(--ink);background:#a6be893b;border-color:var(--moss)}
+@media(max-width:360px){.home .small-control,.app .tree-tools button:not(#newLeaf){padding-inline:10px;font-size:15px!important}.app .controls button{min-width:28px;padding-inline:7px}.today strong{font-size:20px}.home .topbar{padding-inline:10px}.app .guide{font-size:11px}}
+
+:root:has(.cobalt){--ink:#294989;--paper:#fffdf7;--sage:#ffcc93;--moss:#f7ab69;--apricot:#ffbf82}
+.cobalt .grow-icon{background:repeating-linear-gradient(114deg,#354c70 0 6px,#637798 6.4px,#354c70 7px 10px,#a7b3c4 10.4px,#354c70 11px);transform:rotate(-6deg)}
+.cobalt .grow-icon:after{filter:brightness(0) invert(1) drop-shadow(1px 0 #fff)}
+.cobalt #newLeaf{color:#354c70}
+
+:root:has(.cobalt){--ink:#374d80;--paper:#fff;--moss:#51699b;--sage:#b9c5de}
+:root:has(.cobalt){--ink:#6078a6;--paper:#ffede7;--moss:#899dc1;--sage:#a8b6d3;--apricot:#edb7bd;--red:#e985a1;--muted:#7585a3;--line:#6078a648}
+.cobalt .scene{background:var(--paper)}
+.cobalt .garden-pager button{background-color:#ffede7db}
+.cobalt #details,.cobalt dialog.root-panel{background:var(--paper)}
+.cobalt #details :is(input,textarea,select){background:#fff8f5}
+.cobalt .scene,.cobalt #branchCanvas{height:1160px}
+.cobalt .scene>img{height:1005px}
+.cobalt .app{position:relative}
+.cobalt .tree-tools{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(100%,calc((100dvh - 64px)*.494));padding-inline:12px;justify-content:space-between;align-items:flex-end}
+.cobalt .app #newLeaf{position:static;gap:2px;padding:8px 11px;font-size:16px!important}
+.cobalt #allRecords{min-height:42px}
+.cobalt .garden-header{width:min(100%,calc((100dvh - 64px)*.494));padding:6px 10px 5px}
+.cobalt .app .garden-home{display:grid;padding:0;width:48px;height:44px;place-items:center}
+#homeBird{width:48px;height:42px}
+.cobalt .garden-page{width:48px;text-align:right}
+.cobalt .root-nodule .record-art{background:#dae4ffa6;border:2px dotted #f5f8ff;box-shadow:0 0 0 3px #becde22e}
+.cobalt .root-nodule .record-art:after{background:#edf3ff}
+.cobalt .viewport{max-width:100%}
+@media(max-height:700px){.cobalt .app #newLeaf{padding:7px 10px;flex-direction:row}.cobalt .grow-icon{width:34px;height:34px}.cobalt .tree-tools{width:min(100%,330px)}}
+
+.cobalt .hotspot:focus-visible{background:#35466010}
+.cobalt .garden-home:focus-visible{outline:2px solid var(--ink)}
+.cobalt .app #newLeaf,.cobalt .app #allRecords{background-color:#fffffff0;border-radius:16px}
+.cobalt .tree-tools{bottom:max(8px,env(safe-area-inset-bottom))}
+.cobalt .app #newLeaf,.cobalt .app #allRecords{background-color:#ffede7eb}
+
+:root:has(.pencil-garden){
+ --paper:#fdebe2;
+ --ink:#475e91;
+ --moss:#7189b4;
+ --sage:#adb9d3;
+ --red:#ed6e88;
+ --muted:#5d6e91;
+ --line:#475e9148;
+}
+.pencil-garden .app #newLeaf,.pencil-garden .app #allRecords{background-color:#fffaf1e0}
+.pencil-garden .app .grow-icon{background-color:#475e91}
+.pencil-garden .root-nodule .record-art{
+ background:transparent;
+ border:1px solid #adc8ff70;
+ box-shadow:none;
+}
+.pencil-garden .root-nodule .record-art:after{display:none}
+.pencil-garden .wind-leaves{position:absolute;inset:0;width:573px;height:1160px;pointer-events:none}
+.pencil-garden .wind-leaves-back{z-index:0}
+.pencil-garden .wind-leaves-front{z-index:1}

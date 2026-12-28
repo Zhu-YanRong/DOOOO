@@ -66,7 +66,7 @@ function classifyCapture(raw,now=new Date(),override=''){
  const result=(kind,reason,reviewKind=kind)=>({type:'leaf',kind,text,reason,reviewKind,location:c.location||'',suggestedContext:c});
  if(override==='idea')return result('idea','你选择了经验或想法','idea');
  // Action intent is not the same as vocabulary about actions. Evaluate context first.
- const retrospect=/(昨天|前天|去年|上周|上个月|刚才|刚刚|已经|我(?:发现|觉得|认为|意识到|明白|学到|感到|领悟)|(?:完成|做完|参加|经历|学到|看|写完|去)了)/.test(text);
+ const retrospect=/(昨天|前天|去年|上周|上个月|刚才|刚刚|曾经|以前|原来|我(?:发现|觉得|认为|意识到|明白|学到|感到|领悟)|(?:完成|做完|参加|经历|学到|看|写完|去)了|改变了我|改变了.*认知)/.test(text);
  const principle=/(?:的时候|时)[^。！？]{0,18}(?:不要|不必|别|应该|要注意|尽量|最好|可以|务必)|(?:不要|不必|别)[^。！？]{2,}?(?:也不要|而是|都比|就好|更好)|(?:都比|远比).{1,}(?:更好|要好|重要)|(?:经验|教训|感悟|心得|意味着|说明了|之所以|每当|其实|原来|是一种|是因为|这让我|我希望|应该先|不妨|值得)/.test(text);
  const conditional=/^(?:如果|假如|倘若|要是|万一|等到|等.{1,25}后再|看情况)/.test(text)&&/(?:就|再|则|那么|才|的话|可以)/.test(text);
  const intent=/(?:我要|我得|我需要|我计划|我打算|我准备|打算|计划去|计划在|提醒我|记得|务必|必须|待办[:：]|预约|约好|想去|想做|想练习|想学|想观察)/i.test(text);
@@ -76,7 +76,7 @@ function classifyCapture(raw,now=new Date(),override=''){
  const commitment=intent||lead||((clearDate||c.ddl)&&actionWord);
  if(override!=='plan'){
   if(conditional)return result('idea','这是尚未确定是否执行的条件计划','conditional');
-  if((principle||retrospect)&&!(intent&&clearDate&&!principle&&!retrospect))return result('idea','更像经验、观察或一般建议，而不是一次待执行的行动','idea');
+  if(principle||retrospect||(!intent&&/(?:想通了|意识到了|发现了|学会了|体会到|让我明白|才明白)/.test(text)))return result('idea','更像经验、观察或一般建议，而不是一次待执行的行动','idea');
  }
  if(clearDate&&(override==='plan'||commitment||c.ddl))return {...c,kind:'task',reason:c.due&&!c.start?'明确截止日期，开始时间待定':'有明确时间的行动'};
  if(override==='plan'||commitment)return result('draft','待执行的行动，但没有确定的时间','plan');
@@ -101,7 +101,11 @@ function create(s,text,opts={},now=new Date()){
  }
  const taskId=s.tasks.some(t=>t.id===opts.taskId)?opts.taskId:null;
  const leaf={...meta,type:'leaf',kind:c.kind,taskId,hungAt:createdAt,fallen:false};
- s.leaves.push(leaf);root.DodoGarden?.registerLeaf(s,leaf,now);queueLeaf(s,leaf,c,now);return leaf;
+ s.leaves.push(leaf);root.DodoGarden?.registerLeaf(s,leaf,now);
+ if(c.kind==='idea'&&c.reviewKind!=='conditional'&&(/(?:曾经|以前|原来|我(?:发现|觉得|意识到|明白|感到)|改变了.*认知|想通了)/.test(c.text)||opts.captureKind==='idea')){
+  leaf.reviewResolved='experience';
+ }else queueLeaf(s,leaf,c,now);
+ return leaf;
 }
 function queueLeaf(s,leaf,c,now=new Date()){
  const reviewKind=c.kind==='task'?'plan':c.reviewKind||(c.kind==='draft'?'plan':'idea'),due=c.due||null;
@@ -135,7 +139,7 @@ function markDraftPlan(s,id,now=new Date()){
 function promote(s,d,start,end,options={}){
  const current=s.drafts.find(x=>x.id===d.id);if(!current||!s.leaves.some(l=>l.id===d.id&&!l.fallen))return null;
  root.DodoGarden?.ensure(s);const leaf=s.leaves.find(l=>l.id===d.id),due=Object.hasOwn(options,'due')?options.due||null:current.due||null;
- const task={...current,...(leaf?{tags:leaf.tags,importance:leaf.importance,importanceSource:leaf.importanceSource}:{}),type:'task',date:(due||start||'').slice(0,10)||null,start:start||null,end:start?end||null:null,due,ddl:!!due,source:'draft',reviewDecision:'schedule',fuzzy:false};
+ const task={...current,...(leaf?{tags:leaf.tags,importance:leaf.importance,importanceSource:leaf.importanceSource}:{}),type:'task',date:(due||start||options.date||'').slice(0,10)||null,start:start||null,end:start?end||null:null,due,ddl:!!due,source:'draft',reviewDecision:'schedule',fuzzy:false};
  if(!task.date||start&&(!end||+new Date(end)<=+new Date(start))||start&&due&&+new Date(end)>+new Date(due))return null;
  for(const k of ['suggestion','fallen','kind','taskId','reviewKind','reason','deferredAt'])delete task[k];
  s.drafts=s.drafts.filter(r=>r.id!==d.id);s.leaves=s.leaves.filter(r=>r.id!==d.id);s.tasks.push(task);root.DodoGarden?.registerTask(s,task,new Date(),leaf?.treeId||d.treeId);return task;

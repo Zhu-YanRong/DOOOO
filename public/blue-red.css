@@ -1,0 +1,90 @@
+:root{--ink:#304875;--paper:#fffaf6;--muted:#52648a;--line:#b6bfd6;--moss:#455f93;--sage:#adbbd9}
+body:has(.home){background:#acbad7}
+.home{width:min(100vw,55dvh);background:#acbad7}
+.home .style-forest{object-fit:fill}
+.home .topbar,.home .top-actions,.home .add-area,.home .art{position:absolute;inset:0;width:100%;height:100%;padding:0;transform:none;display:block;pointer-events:none}
+.home .today,.home .add-area>span,.home .plus,.home .calendar-icon,.home .wing,.home .hide-leaf-mask,.home .bird-art img,.story-bird img,.story-wing{display:none!important}
+.home :is(#preferences,#openAgenda,#gardenLink,#add){
+ position:absolute;pointer-events:auto;display:block;min-height:44px;min-width:44px;
+ background:transparent;border:0;box-shadow:none;outline-offset:1px;font-size:0;padding:0;border-radius:46%;
+}
+.home :is(#preferences,#openAgenda,#gardenLink,#add):active{background:#344f862b}
+.home #preferences{left:2%;top:.3%;width:14%;height:6%}
+.home #openAgenda{left:64%;top:1%;width:14%;height:6.4%}
+.home #gardenLink{left:80%;top:1%;width:15%;height:6.4%}
+.home #add{left:36%;top:81%;width:29%;height:13.6%}
+.home #add:before{display:none}
+.home :is(#openAgenda,#gardenLink,#add){background-image:none!important}
+.home .bird-plane{filter:none;opacity:1}
+.home .bird-sway{animation:none}
+.home .bird-plane:before{
+ content:"";position:absolute;left:31%;top:32.6%;width:43%;height:19.6%;
+ background:linear-gradient(30deg,#445986 0 26%,#acbad7 26.6%);
+ clip-path:polygon(0 40%,8% 35%,13% 20%,30% 5%,47% 0,65% 3%,82% 14%,93% 35%,100% 42%,99% 63%,89% 70%,78% 88%,67% 91%,65% 100%,59% 93%,43% 94%,31% 89%,14% 77%,0 69%);
+}
+.home #bird{left:31%;top:32.6%;width:43%;height:19.6%;aspect-ratio:auto}
+.home .bird-art,.story-body{
+ background:url(perch-1227.png) 54.39% 40.55% / 232.56% 510.2% no-repeat;
+ clip-path:polygon(0 52%,4% 49%,5% 39%,9% 36%,16% 21%,30% 8%,47% 1%,64% 4%,78% 13%,91% 34%,92% 40%,98% 45%,98% 57%,90% 67%,86% 68%,78% 79%,64% 89%,64% 99%,60% 99%,59% 90%,44% 90%,43% 95%,39% 95%,39% 89%,24% 83%,13% 75%,9% 67%,2% 70%);
+}
+.home .bird-eyelid,.story-eyelid{left:40%;top:25%;width:6%;height:7%;background:white;box-shadow:8cqw -1.5cqw white}
+.home .bird-art,.story-body{container-type:inline-size}
+.story-bird{aspect-ratio:1.04}
+.home .peek-sprite,.home .tail-sprite{left:6%;top:53%;width:29%;aspect-ratio:1.04}
+.home .speech:before{background:var(--paper);border-color:var(--line)}
+.home .speech :is(strong,button,span),.story-name{color:#344f82}
+.story-actions button:not(.secondary),.sheet .main-btn{background:#405a89;color:white}
+body.cobalt.pencil-garden{--ink:#39578e;--paper:#fffefa}
+.pencil-garden .app,body.cobalt.pencil-garden .viewport,.pencil-garden .scene{background:#fde1d9}
+.pencil-garden .scene{overflow:visible;background:radial-gradient(ellipse 64% 25% at 65% 33%,#f5afbd7a,transparent),radial-gradient(ellipse 60% 27% at 25% 40%,#ffb9bd73,transparent)}
+body.cobalt.pencil-garden #branchCanvas{filter:none;width:693px;height:1240px;left:-60px;top:-80px}
+.soil{position:absolute;top:943px;left:0;width:100%;height:217px;z-index:1;pointer-events:none;background:#435986}
+.soil:before,.soil:after{content:"";position:absolute;inset:0;background:url(soil-1227.png) center bottom / 100% 520% no-repeat;transition:opacity .48s}
+.soil:after{background-image:url(roots-1227.png);opacity:0}
+.roots-visible .soil:after{opacity:1}
+.soil{box-shadow:0 0 0 3200px #435986;clip-path:inset(0 -3200px -3200px);background:linear-gradient(#193d85 0 5px,#435986 9px)}
+.soil:before,.soil:after{mask-image:radial-gradient(ellipse 21% 39% at 10% 9%,transparent 48%,black 75%),linear-gradient(to right,transparent,black 12% 90%,transparent),linear-gradient(black 83%,transparent);mask-composite:intersect}
+.scene:not(.roots-visible) .root-nodule,.tree-tools [hidden]{display:none!important}
+.roots-visible .root-nodule .record-art{background:#22478d88;border:2px solid #c2faff;box-shadow:0 0 14px 6px #79e1ff,inset 0 0 9px #90edff}
+.pencil-garden .app .tree-tools{width:min(100%,530px);gap:5px;flex-wrap:wrap}
+.pencil-garden .app .tree-tools button{font-size:14px!important;padding:8px;color:#29457c;background:#fffdf8;border:1px solid #99a9c7;border-radius:15px;min-height:42px}
+.app:has(.roots-visible) .tree-tools{top:82px;bottom:auto;justify-content:center}
+.app:has(.roots-visible) :is(#newLeaf,#allRecords){display:none}
+.pencil-garden .tree-toast{bottom:23%;width:max-content;pointer-events:none}
+.pencil-garden .app .tree-tools button{background-image:none!important;font-family:var(--plain)!important}
+.pencil-garden .app #newLeaf{flex-direction:row;gap:5px;font-size:14px!important}
+.pencil-garden .app .grow-icon{width:34px;height:34px}
+.pencil-garden .app #allRecords{font-size:14px!important}
+body.cobalt.pencil-garden .app .garden-header{background:transparent;border:none}
+body.cobalt.pencil-garden .app .garden-home{background:url(perch-1227.png) 54.39% 40.55% / 232.56% 510.2% no-repeat;clip-path:ellipse(44% 45% at 49% 46%)}
+#homeBird{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.soil:after{transition:none}}
+.first-step{margin:14px 0;padding:15px;border-radius:18px;background:#fff0eb;color:#263f72;line-height:1.55}
+.first-step p{margin:6px 0}.first-step small{display:block;margin-bottom:10px}
+.first-step button{border:0;border-radius:18px;background:#34548c;color:white;padding:10px 16px;font:inherit}
+.original{position:absolute;top:0;left:0;transform-origin:0 0;pointer-events:none}
+.original img{position:absolute;display:block;width:auto;height:auto;max-width:none;opacity:var(--alpha);transition:opacity .35s}
+.scene .original{left:50%;transform-origin:50% 0}
+.original img[src="hand/2-18.png"]{display:none}
+.original img[src="hand/2-13.png"]{left:0!important}
+.original img[src="hand/0-12.png"]{top:82px!important;opacity:1}
+.pencil-garden .scene{background:none}
+.scene:not(.roots-visible) .below,.roots-visible .cover-soil{opacity:0}
+.scene .soil{background:none;box-shadow:none}
+.soil:before,.soil:after,.home .bird-plane:before,.home .bird-eyelid,.story-eyelid{display:none}
+body:has(.home){display:grid;place-items:center;background:#acbad7}
+.home{width:min(100vw,47.11dvh);height:auto;aspect-ratio:1125/2388;min-height:0}
+.home #bird{left:31.111%;top:32.83%;width:42.133%;height:auto;aspect-ratio:474/460}
+.home .bird-art,.story-body{clip-path:none;background:url(hand/front.png) center/contain no-repeat}
+.home .bird-art:after,.story-body:after{content:"";position:absolute;inset:35.43% 0 auto;height:35.87%;background:url(hand/wings.png) center/contain no-repeat}
+.home .is-blinking .bird-art,.story-bird.pose-blink .story-body{background-image:url(hand/blink.png)}
+.home .is-tap-hopping .bird-art:after{animation:beat .125s ease-in-out 3 alternate}
+@keyframes beat{to{transform:translateY(-27%)}}
+.home .bird.is-tap-hopping{animation:quick .44s ease-out}
+@keyframes quick{0%,100%{translate:0 0}36%{translate:0 -17%;rotate:-4deg}80%{translate:0 0;rotate:3deg}}
+.home .is-flying .bird-art{background:url(hand/wing.png) 100% 57%/50% auto no-repeat,url(hand/side.png) left top/94% auto no-repeat}
+.home .is-flying .bird-art:after{background:url(hand/tail.png) center/contain no-repeat;inset:72% auto auto 43%;width:79%;height:75%;z-index:-1}
+.story-bird{aspect-ratio:474/460}
+.app:has(.roots-visible) .tree-tools{top:auto;bottom:max(12px,env(safe-area-inset-bottom));justify-content:flex-end}
+.app #rootList{min-width:78px}
+@media(prefers-reduced-motion:reduce){.original img{transition:none}.home .bird.is-tap-hopping,.home .is-tap-hopping .bird-art:after{animation:none}}

@@ -5,10 +5,17 @@ const R=window.DodoRecords,T=window.DodoTime,G=window.DodoGarden,Backup=window.D
 let state=R.load(),storageOK=true;
 const story=window.DodoStory.mount();
 function save(){R.sweep(state);storageOK=R.save(state);updateGardenLink();return storageOK}
-function updateGardenLink(){$('#gardenLink').hidden=!state.garden.unlockedAt}
+function updateGardenLink(){$('#gardenLink').title=state.garden.unlockedAt?'花园':'完成第一件日程后开启花园'}
+$('#preferences').onclick=openData;
+$('#gardenLink').onclick=e=>{
+ if(state.garden.unlockedAt)return;
+ e.preventDefault();
+ announce('花园','完成第一件日程，就能种下你的第一棵树。');
+ const action=$('#speechAction');action.hidden=false;action.textContent='查看日程';action.onclick=()=>$('#openAgenda').click();
+};
 save();
 const drafts=()=>R.activeDrafts(state);
-let tab='tasks',query='',selected=null,autoTimer=null,returnToAgenda=false,urgentShown=false,lastSpeechAt=0,lastPromptCheck=0;
+let tab='tasks',query='',selected=null,autoTimer=null,returnToAgenda=false,urgentShown=false,lastSpeechAt=0,lastPromptCheck=0,goTaskId=null,goTimer=0;
 function node(t,txt,cls){const n=document.createElement(t);if(txt!==null&&txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
 function btn(txt,fn,cls='quiet-btn'){const b=node('button',txt,cls);b.type='button';b.onclick=fn;return b}
 function format(v){if(!v)return '';let d=new Date(v.length===10?v+'T00:00':v);if(Number.isNaN(+d))return v;return new Intl.DateTimeFormat('zh-CN',{month:'numeric',day:'numeric',...(v.length>10?{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{})}).format(d)}
@@ -23,6 +30,7 @@ refreshDate();setInterval(refreshDate,60000);
 function announce(type,msg,record=null){
  lastSpeechAt=Date.now();speech.hidden=false;$('#speechType').textContent=type;$('#speechText').textContent=msg;
  const action=$('#speechAction');action.hidden=!record;action.textContent=record?.type==='draft'?'查看草稿':'查看日程';action.onclick=()=>{openAgenda(record?.type==='draft'?'drafts':'tasks');if(record){setTimeout(()=>document.getElementById('row-'+record.id)?.scrollIntoView({block:'nearest'}),0)}};
+ window.DodoStep?.offer(action,record,()=>{speech.hidden=true;openProduct(record)});
 }
 function askStart(t){
  const recent=state.tasks.find(x=>x.id===t.id);if(!recent||recent.done||recent.start||recent.startedAt||recent.recovery||!recent.due)return false;
@@ -49,6 +57,20 @@ function cancelAuto(){if(autoTimer){clearTimeout(autoTimer);autoTimer=null}}
 function armAuto(){cancelAuto();if(urgentShown||document.hidden)return;autoTimer=setTimeout(()=>{autoTimer=null;if(!cap.open&&!agenda.open&&!detail.open&&!story.dialog.open&&!document.hidden){urgentShown=true;if(!state.garden.welcomeDone&&!state.garden.unlockedAt){state.garden.welcomeDone=true;save();announce('','嗨！我是 DODO。以后我们一起慢慢做想做的事！先记下一件今天要做的事吧。');const action=$('#speechAction');action.hidden=false;action.textContent='记下一件事';action.onclick=openCapture}else if(!maybeGardenNotice())urgency(0,true)}},2000)}
 armAuto();document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAuto();else armAuto()});
 window.DodoHome={
+ onTrialStarted(t,started){
+  if(t.id!==goTaskId)return;
+  clearTimeout(goTimer);goTimer=setTimeout(()=>window.DodoHome.onTrialFinished(t),Math.max(0,started+300000-Date.now()));
+ },
+ onTrialStopped(t){
+  if(t.id!==goTaskId)return;
+  goTaskId=null;clearTimeout(goTimer);window.DodoMotion?.returnToBird();
+ },
+ onTrialFinished(t){
+  if(t.id!==goTaskId)return;
+  goTaskId=null;clearTimeout(goTimer);window.DodoMotion?.returnToBird();
+  if(detail.open)detail.close();
+  announce('DODO 回来了','五分钟已经迈出第一步啦。还没完成也没关系，想继续就继续，想歇一会儿也可以。',t);
+ },
  beforeTap(){urgentShown=true;cancelAuto();speech.hidden=true},
  onStep(step){
   if(step==='urgent-first')urgency(0);
@@ -65,6 +87,7 @@ window.DodoHome={
 $('#goUrgent').onclick=()=>{
  $('#hidePrompt').hidden=true;speech.hidden=true;
  const task=B.rankUrgency(state.tasks)[0];
+ goTaskId=task?.id||null;
  if(task)openProduct(task);else openAgenda();
 };
 $('#hideSpeech').onclick=()=>speech.hidden=true;
@@ -193,6 +216,7 @@ function toggleTask(t){
  t=state.tasks.find(x=>x.id===t.id);if(!t)return false;
  if(!t.done){if(!G.canComplete(state,t)){openProduct(t);return false}const first=G.markDone(state,t,new Date());if(!t.done)return false;save();if(first){returnToAgenda=false;setTimeout(showGardenCelebration,0)}}
  else{t.done=false;delete t.completedAt;delete t.actualMinutes;delete t.startedAt;save()}
+ window.DodoStep?.clear(t);
  return true;
 }
 function reviewLabel(t){
@@ -250,7 +274,7 @@ function openData(){
  const status=node('p','','detail-note');status.setAttribute('role','status');
  const summary=s=>{const n=Backup.summary(s);return n.tasks+' 条日程 · '+n.leaves+' 片树叶 · '+n.drafts+' 个草稿 · '+(n.unlocked?'花园已开启（'+n.trees+' 棵树）':'花园未开启')};
  box.append(node('p',summary(state),'detail-main'));DodoSync.panel(box,state);
- 
+
  const actions=node('div','','detail-actions draft-alternatives');
  actions.append(btn('导出当前备份',()=>{try{downloadBackup(Backup.encode(state));status.textContent='已请求下载备份文件，请确认文件已保存。'}catch{status.textContent='导出失败，请在正式网页重试。'}}));
  const file=node('input');file.type='file';file.accept='.json,application/json';file.hidden=true;if(!DodoSync.active)actions.append(btn('导入另一端备份',()=>file.click(),'quiet-btn secondary'),file);
@@ -271,19 +295,22 @@ function openProduct(t){
  selected=t;if(!detail.open)returnToAgenda=agenda.open;if(agenda.open)agenda.close();const box=$('#detailContent');box.replaceChildren();$('#detailTitle').textContent=t.type==='draft'?'确认安排':'日程详情';
  box.append(node('p',t.text,'detail-main'));
  if(t.type==='draft'){
- const form=node('form'),start=node('input'),end=node('input'),due=node('input');start.type=end.type=due.type='datetime-local';
+ const form=node('form'),start=node('input'),end=node('input');start.type=end.type='datetime-local';
  const knownDue=t.due||null,s=t.suggestion||(!knownDue?R.draftSuggestion(state,t):null);
- start.value=knownDue?'':s?.start||'';end.value=knownDue?'':s?.end||'';due.value=knownDue||'';
- const startLabel=node('label','开始时间（可选：有 DDL 时留空）','time-field'),endLabel=node('label','结束时间（可选）','time-field'),dueLabel=node('label','截止日期（可选）','time-field');startLabel.append(start);endLabel.append(end);dueLabel.append(due);
- form.append(node('p',reviewLabel(t),'detail-note'),dueLabel,startLabel,endLabel,node('p','确认后才加入日程。若只确定 DDL，开始与结束时间可以留空。','detail-note'));
+ start.value=knownDue?'':s?.start||'';end.value=knownDue||s?.end||'';
+ const startLabel=node('label','开始时间（可选）','time-field'),endLabel=node('label','结束／截止时间（可选）','time-field');startLabel.append(start);endLabel.append(end);
+ form.append(node('p',reviewLabel(t),'detail-note'),startLabel,endLabel,node('p','两个时间都留空也能加入日程，果实默认挂在今天的位置。','detail-note'));
  const error=node('p','','detail-note');error.setAttribute('role','status');const fix=T.connectRange(start,end,error);const b=node('button','确认并加入日程','main-btn');b.type='submit';form.append(error,b);
- form.onsubmit=e=>{e.preventDefault();fix();if(!due.value&&!start.value){error.textContent='请填写截止日期或开始时间。';return}
- if(!start.value&&end.value){error.textContent='请先设置开始时间，或清空结束时间。';return}
+ form.append(btn('不设时间，直接加入日程',()=>{
+  const task=R.promote(state,t,null,null,{due:null,date:A.dateKey(new Date())});
+  if(!task){error.textContent='这条草稿暂时无法加入日程，请先检查记录。';return}
+  save();returnToAgenda=false;detail.close();announce('日程已创建','「'+A.shortTitle(task)+'」已经放在今天，时间以后再定也可以。',task);
+ },'quiet-btn secondary'));
+ form.onsubmit=e=>{e.preventDefault();fix();
  if(start.value&&(!end.value||+new Date(end.value)<=+new Date(start.value))){error.textContent='结束时间需要晚于开始时间。';return}
- if(start.value&&due.value&&new Date(end.value)>new Date(due.value)){error.textContent='结束时间不能晚于截止时间。';return}
  if(start.value&&A.conflicts(state,t.id,new Date(start.value),new Date(end.value))){error.textContent='与已安排的日程存在重叠，请选择其他时间。';return}
- const task=R.promote(state,t,start.value,end.value,{due:due.value||null});if(!task){error.textContent='该草稿已处理或时间不合法。';return}
- save();returnToAgenda=false;detail.close();announce('安排已确认','好啦，已将「'+A.shortTitle(task)+'」加入日程。'+(task.start?' 开始 '+format(task.start)+'。':' 截止 '+format(task.due)+'，开始时间待定。'),task);setTimeout(maybeGardenNotice,1000)};
+ const task=R.promote(state,t,start.value,start.value?end.value:null,{due:end.value||null,date:A.dateKey(new Date())});if(!task){error.textContent='该草稿已处理或时间不合法。';return}
+ save();returnToAgenda=false;detail.close();announce('安排已确认','好啦，已将「'+A.shortTitle(task)+'」加入日程。'+(task.start?' 开始 '+format(task.start)+'。':task.due?' 截止 '+format(task.due)+'，开始时间待定。':'今天先留一个位置，时间可以稍后再定。'),task);setTimeout(maybeGardenNotice,1000)};
  const pending=btn('暂不定时间，保留日程草稿',()=>{const d=R.markDraftPlan(state,t.id);if(!d)return;save();detail.close();renderAgenda();announce('日程草稿','好啦，我知道这是日程。时间先留着，等你准备好了再安排。',d)},'quiet-btn secondary');
  const alternatives=node('div','','detail-actions draft-alternatives');alternatives.append(pending,btn('这不是日程',()=>dismissReview(t),'quiet-btn secondary'));box.append(form,alternatives);
  }else{
@@ -297,6 +324,7 @@ function openProduct(t){
  }
  const time=btn('',()=>openSlotEditor(t,A.pendingSlot(t)?A.suggestPending(t,state):null),'detail-meta time-edit-button');time.append(node('span',labelTask(t)),node('span','调整时间','edit-time-action'));box.append(time,node('p',t.done?'已完成':'未完成','detail-note'));
  if(t.tags?.length)box.append(node('p',t.tags.map(tag=>'#'+tag).join('  '),'detail-note'));
+ window.DodoStep?.show(box,t);
  const actions=node('div','','detail-actions');if(!t.done&&!t.startedAt)actions.append(btn('开始任务',()=>{t.startedAt=new Date().toISOString();save();openProduct(t)}));if(t.startedAt&&!t.done)box.append(node('p','正在记录任务用时 · 完成后用于学习同类任务耗时。','detail-note'));actions.append(btn(t.done?'恢复未完成':'标记完成',()=>{if(toggleTask(t))detail.close()}));actions.append(btn('删除日程',()=>deleteSchedule(t),'quiet-btn secondary danger-text'));box.append(actions);const linked=state.leaves.filter(l=>l.taskId===t.id);if(linked.length){box.append(node('h3','关联树叶','group-heading'));linked.forEach(l=>{const a=node('a',l.text.slice(0,65),'leaf-search');if(state.garden.unlockedAt)a.href='tree.html?leaf='+encodeURIComponent(l.id);else a.setAttribute('aria-disabled','true');box.append(a)})}
  }
  if(!detail.open)detail.showModal();

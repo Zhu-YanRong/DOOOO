@@ -20,6 +20,13 @@ button:disabled{cursor:default}
 }
 .speech{box-shadow:0 5px 20px #233f2a26}
 .speech p{white-space:pre-line}
+#tryStep{margin-right:16px}
+.first-step{margin:14px 0 18px;padding:16px 18px;color:#335539;background:#eef0d6;border:1px dashed #99aa75;border-radius:20px 15px 22px 16px}
+.first-step strong{font-size:14px;font-variant-numeric:tabular-nums}
+.first-step p{font-size:17px;line-height:1.55;margin:9px 0;overflow-wrap:anywhere}
+.first-step small{display:block;line-height:1.6;color:#526346}
+.first-step .detail-actions{margin-top:12px}
+.first-step .quiet-btn:first-child:not(.secondary){background:#456642;color:#fffce8;border-color:#456642;border-radius:15px 12px 16px 13px;padding-inline:18px}
 @media(max-width:480px){
  .sheet{padding-inline:18px}
  .sheet .leaf-fields{gap:9px}
