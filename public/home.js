@@ -277,6 +277,7 @@ function openData(){
 
  const actions=node('div','','detail-actions draft-alternatives');
  actions.append(btn('导出当前备份',()=>{try{downloadBackup(Backup.encode(state));status.textContent='已请求下载备份文件，请确认文件已保存。'}catch{status.textContent='导出失败，请在正式网页重试。'}}));
+  actions.append(btn('导出 CSV',()=>{try{const blob=new Blob(['\ufeff'+Backup.csv(state)],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='DODO-'+A.dateKey(new Date())+'-记录.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent='CSV 已导出。'}catch{status.textContent='CSV 导出失败，请重试。'}}));
  const file=node('input');file.type='file';file.accept='.json,application/json';file.hidden=true;if(!DodoSync.active)actions.append(btn('导入另一端备份',()=>file.click(),'quiet-btn secondary'),file);
  box.append(actions,node('p',DodoSync.active?'导出文件包含私人记录。导入只在本机模式开放，不会通过导入覆盖云端。':'导出包含日程、树叶、草稿、花园与生命点。文件含私人记录，请妥善保管。导入会替换当前数据，不会自动合并。','detail-note'));
  const preview=node('div');box.append(preview,status);

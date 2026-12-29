@@ -28,6 +28,7 @@ function decode(raw){
  return validate(f.data);
 }
 function summary(s){return {tasks:s.tasks.filter(t=>!t.demo).length,drafts:s.drafts.filter(t=>!t.demo).length,leaves:s.leaves.filter(t=>!t.demo).length,trees:s.garden?.trees?.length||0,unlocked:!!s.garden?.unlockedAt}}
+function csv(s){const rows=[['type','id','text','created_at','date','start','end','due','done','importance','tags']];const add=(type,r)=>rows.push([type,r.id,r.text,r.createdAt||'',r.date||'',r.start||'',r.end||'',r.due||'',r.done?'yes':'no',r.importance??'',(r.tags||[]).join('|')]);s.tasks.filter(r=>!r.demo).forEach(r=>add('task',r));s.drafts.filter(r=>!r.demo).forEach(r=>add('draft',r));s.leaves.filter(r=>!r.demo&&!s.tasks.some(t=>t.id===r.id)&&!s.drafts.some(d=>d.id===r.id)).forEach(r=>add('leaf',r));const esc=v=>'"'+String(v??'').replaceAll('"','""')+'"';return rows.map(r=>r.map(esc).join(',')).join('\r\n')}
 function replace(raw,current,storage,now=new Date()){
  // Validate/migrate in memory before touching storage. Retain previous full
  // snapshot; if quota prevents either write, leave the existing records intact.
@@ -36,5 +37,5 @@ function replace(raw,current,storage,now=new Date()){
  catch{throw Error('本地空间不足或无写入权限，未替换原记录。请先下载备份。')}
  return next;
 }
-root.DodoBackup={FORMAT,VERSION,PREVIOUS,MAX_BYTES,encode,decode,validate,summary,replace};
+root.DodoBackup={FORMAT,VERSION,PREVIOUS,MAX_BYTES,encode,decode,validate,summary,csv,replace};
 })(typeof window==='undefined'?globalThis:window);
