@@ -24,7 +24,7 @@ body:has(.home){background:#acbad7}
 }
 .home #bird{left:31%;top:32.6%;width:43%;height:19.6%;aspect-ratio:auto}
 .home .bird-art,.story-body{
- background:url(perch-1227.png) 54.39% 40.55% / 232.56% 510.2% no-repeat;
+ background:url(perch-1227.png.webp) 54.39% 40.55% / 232.56% 510.2% no-repeat;
  clip-path:polygon(0 52%,4% 49%,5% 39%,9% 36%,16% 21%,30% 8%,47% 1%,64% 4%,78% 13%,91% 34%,92% 40%,98% 45%,98% 57%,90% 67%,86% 68%,78% 79%,64% 89%,64% 99%,60% 99%,59% 90%,44% 90%,43% 95%,39% 95%,39% 89%,24% 83%,13% 75%,9% 67%,2% 70%);
 }
 .home .bird-eyelid,.story-eyelid{left:40%;top:25%;width:6%;height:7%;background:white;box-shadow:8cqw -1.5cqw white}
@@ -56,7 +56,7 @@ body.cobalt.pencil-garden #branchCanvas{filter:none;width:693px;height:1240px;le
 .pencil-garden .app .grow-icon{width:34px;height:34px}
 .pencil-garden .app #allRecords{font-size:14px!important}
 body.cobalt.pencil-garden .app .garden-header{background:transparent;border:none}
-body.cobalt.pencil-garden .app .garden-home{background:url(perch-1227.png) 54.39% 40.55% / 232.56% 510.2% no-repeat;clip-path:ellipse(44% 45% at 49% 46%)}
+body.cobalt.pencil-garden .app .garden-home{background:url(perch-1227.png.webp) 54.39% 40.55% / 232.56% 510.2% no-repeat;clip-path:ellipse(44% 45% at 49% 46%)}
 #homeBird{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.soil:after{transition:none}}
 .first-step{margin:14px 0;padding:15px;border-radius:18px;background:#fff0eb;color:#263f72;line-height:1.55}
@@ -65,9 +65,9 @@ body.cobalt.pencil-garden .app .garden-home{background:url(perch-1227.png) 54.39
 .original{position:absolute;top:0;left:0;transform-origin:0 0;pointer-events:none}
 .original img{position:absolute;display:block;width:auto;height:auto;max-width:none;opacity:var(--alpha);transition:opacity .35s}
 .scene .original{left:50%;transform-origin:50% 0}
-.original img[src="hand/2-18.png"]{display:none}
-.original img[src="hand/2-13.png"]{left:0!important}
-.original img[src="hand/0-12.png"]{top:82px!important;opacity:1}
+.original img[src="hand/2-18.png.webp"]{display:none}
+.original img[src="hand/2-13.png.webp"]{left:0!important}
+.original img[src="hand/0-12.png.webp"]{top:82px!important;opacity:1}
 .pencil-garden .scene{background:none}
 .scene:not(.roots-visible) .below,.roots-visible .cover-soil{opacity:0}
 .scene .soil{background:none;box-shadow:none}
@@ -75,15 +75,15 @@ body.cobalt.pencil-garden .app .garden-home{background:url(perch-1227.png) 54.39
 body:has(.home){display:grid;place-items:center;background:#acbad7}
 .home{width:min(100vw,47.11dvh);height:auto;aspect-ratio:1125/2388;min-height:0}
 .home #bird{left:31.111%;top:32.83%;width:42.133%;height:auto;aspect-ratio:474/460}
-.home .bird-art,.story-body{clip-path:none;background:url(hand/front.png) center/contain no-repeat}
-.home .bird-art:after,.story-body:after{content:"";position:absolute;inset:35.43% 0 auto;height:35.87%;background:url(hand/wings.png) center/contain no-repeat}
-.home .is-blinking .bird-art,.story-bird.pose-blink .story-body{background-image:url(hand/blink.png)}
+.home .bird-art,.story-body{clip-path:none;background:url(hand/front.png.webp) center/contain no-repeat}
+.home .bird-art:after,.story-body:after{content:"";position:absolute;inset:35.43% 0 auto;height:35.87%;background:url(hand/wings.png.webp) center/contain no-repeat}
+.home .is-blinking .bird-art,.story-bird.pose-blink .story-body{background-image:url(hand/blink.png.webp)}
 .home .is-tap-hopping .bird-art:after{animation:beat .125s ease-in-out 3 alternate}
 @keyframes beat{to{transform:translateY(-27%)}}
 .home .bird.is-tap-hopping{animation:quick .44s ease-out}
 @keyframes quick{0%,100%{translate:0 0}36%{translate:0 -17%;rotate:-4deg}80%{translate:0 0;rotate:3deg}}
-.home .is-flying .bird-art{background:url(hand/wing.png) 100% 57%/50% auto no-repeat,url(hand/side.png) left top/94% auto no-repeat}
-.home .is-flying .bird-art:after{background:url(hand/tail.png) center/contain no-repeat;inset:72% auto auto 43%;width:79%;height:75%;z-index:-1}
+.home .is-flying .bird-art{background:url(hand/wing.png.webp) 100% 57%/50% auto no-repeat,url(hand/side.png.webp) left top/94% auto no-repeat}
+.home .is-flying .bird-art:after{background:url(hand/tail.png.webp) center/contain no-repeat;inset:72% auto auto 43%;width:79%;height:75%;z-index:-1}
 .story-bird{aspect-ratio:474/460}
 .app:has(.roots-visible) .tree-tools{top:auto;bottom:max(12px,env(safe-area-inset-bottom));justify-content:flex-end}
 .app #rootList{min-width:78px}
